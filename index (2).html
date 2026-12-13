@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BakkieBox ZA | Driver-Included Moving &amp; Bakkie Transport</title>
+  <style>
+    :root {
+      --primary: #e85d04;
+      --primary-dark: #c84b00;
+      --navy: #0f172a;
+      --slate: #334155;
+      --muted: #64748b;
+      --bg-light: #f8fafc;
+      --border: #e2e8f0;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.55;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background: var(--navy);
+      color: #cbd5e1;
+      font-size: 0.84rem;
+      padding: 8px 0;
+    }
+
+    .top-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .top-bar strong {
+      color: var(--white);
+    }
+
+    /* Header */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.4px;
+    }
+
+    .logo-badge {
+      background: var(--primary);
+      color: var(--white);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--slate);
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: var(--white);
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy);
+    }
+
+    /* Hero + WhatsApp Quote Builder */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: var(--white);
+      padding: 52px 0 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(232, 93, 4, 0.2);
+      color: #fdba74;
+      border: 1px solid rgba(232, 93, 4, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 {
+      font-size: 2.55rem;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .hero p.lead {
+      font-size: 1.08rem;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+      max-width: 540px;
+    }
+
+    .hero-truck-wrap {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .hero-truck-wrap img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .hero-perks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    /* Request Card */
+    .request-card {
+      background: var(--white);
+      color: var(--navy);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .request-card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .request-card .sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--slate);
+    }
+
+    select, input {
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      color: var(--navy);
+      background: var(--white);
+    }
+
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .addon-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .addon-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .info-banner {
+      margin-top: 14px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      background: var(--bg-light);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 0;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--navy);
+    }
+
+    .trust-item span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 60px 0;
+    }
+
+    .alt-bg {
+      background: var(--bg-light);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 36px;
+    }
+
+    .section-head h2 {
+      font-size: 1.95rem;
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    /* 4-Tier Package Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-badge {
+      display: inline-block;
+      background: #ffedd5;
+      color: var(--primary-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .price-line {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 8px 0;
+    }
+
+    .price-line span {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .specs {
+      list-style: none;
+      margin: 12px 0 18px;
+      font-size: 0.88rem;
+      color: var(--slate);
+    }
+
+    .specs li {
+      padding: 5px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    /* Steps & Booking Policy */
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .req-box {
+      margin-top: 32px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .req-box ul {
+      padding-left: 18px;
+      font-size: 0.92rem;
+      color: var(--slate);
+    }
+
+    .req-box li {
+      margin-bottom: 6px;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 15px 18px;
+      background: var(--white);
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    details p {
+      margin-top: 8px;
+      color: var(--slate);
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      padding: 44px 0 24px;
+      font-size: 0.9rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    footer h4 {
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    footer ul {
+      list-style: none;
+    }
+
+    footer li {
+      margin-bottom: 7px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #1e293b;
+      padding-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .grid-4, .grid-3, .trust-grid, .footer-grid, .req-box {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 2.05rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <span>🇿🇦 Driver-Included Moving &amp; Bakkie Transport • <strong>20 km Included in Every Package</strong></span>
+      <span>Fast Quotes &amp; Invoices via WhatsApp • <strong>R380 Booking Deposit via EFT</strong></span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="logo">
+        <span class="logo-badge">BB</span>
+        <span>BakkieBox <span style="color: var(--primary);">ZA</span></span>
+      </a>
+      <nav>
+        <a href="#packages">Move Packages</a>
+        <a href="#how-it-works">How Booking Works</a>
+        <a href="#booking-info">Deposit &amp; EFT</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#quote-builder" class="btn btn-whatsapp">Get a WhatsApp Quote</a>
+    </div>
+  </header>
+
+  <!-- Hero + WhatsApp Trip Details Builder -->
+  <section class="hero" id="quote-builder">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Driver-Included Moving &amp; Transport in Gauteng</span>
+        <h1>Truck &amp; Driver Hire Made Simple — Starting From R699</h1>
+        <p class="lead">
+          Skip the stress of driving a moving vehicle or paying huge vehicle deposits. Choose your move size, tell us your route and extras, and receive your exact itemised invoice on WhatsApp.
+        </p>
+
+        <div class="hero-truck-wrap">
+          <img src="truck.png" alt="BakkieBox ZA Moving Truck with Driver" />
+        </div>
+
+        <div class="hero-perks">
+          <span>✔ Driver &amp; first 20 km included</span>
+          <span>✔ Lock in your date with a R380 EFT deposit</span>
+          <span>✔ Optional Helper, Packaging &amp; Protection Packs</span>
+        </div>
+      </div>
+
+      <!-- WhatsApp Details Builder (Matches CFO LOG Job Calculator Columns) -->
+      <div class="request-card">
+        <h2>Request Your Exact Trip Quote</h2>
+        <p class="sub">Fill in your move details below—we’ll calculate your exact route and send your official invoice on WhatsApp.</p>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="custName">Your Name</label>
+            <input type="text" id="custName" placeholder="e.g. Thandi M." />
+          </div>
+
+          <div class="form-group">
+            <label for="moveDate">Moving Date</label>
+            <input type="date" id="moveDate" />
+          </div>
+
+          <div class="form-group">
+            <label for="pickupArea">Pick-Up Suburb / Area</label>
+            <input type="text" id="pickupArea" placeholder="e.g. Centurion" />
+          </div>
+
+          <div class="form-group">
+            <label for="dropoffArea">Drop-Off Suburb / Area</label>
+            <input type="text" id="dropoffArea" placeholder="e.g. Midrand" />
+          </div>
+
+          <div class="form-group full">
+            <label for="packageType">Move Size Package (Includes Driver + 20 km)</label>
+            <select id="packageType">
+              <option value="Student Move (From R699)">Student Move — From R699 (Bed, desk, TV &amp; few boxes)</option>
+              <option value="Small Move (From R799)">Small Move — From R799 (Fridge, couch, bed &amp; boxes)</option>
+              <option value="Medium Move (From R899)" selected>Medium Move — From R899 (1–2 Bedroom flat appliances &amp; furniture)</option>
+              <option value="Large Move (From R999)">Large Move — From R999 (Full household / multi-appliance load)</option>
+            </select>
+          </div>
+
+          <div class="form-group full">
+            <label for="itemsMoving">What Are We Moving? (List Main Items)</label>
+            <input type="text" id="itemsMoving" placeholder="e.g. Fridge, couch, queen bed, washing machine, 8 boxes" />
+          </div>
+
+          <div class="form-group full">
+            <label>Optional Add-Ons (Included on Your Invoice)</label>
+            <div class="addon-row">
+              <label class="addon-chip"><input type="checkbox" class="extra-opt" value="Helper"> Loading Helper</label>
+              <label class="addon-chip"><input type="checkbox" class="extra-opt" value="Packaging Pack"> Packaging Pack (Boxes &amp; Tape)</label>
+              <label class="addon-chip"><input type="checkbox" class="extra-opt" value="Protection Pack"> Protection Pack (Blankets &amp; Wrap)</label>
+              <label class="addon-chip"><input type="checkbox" class="extra-opt" value="Extra Load"> Extra Load / Second Trip</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-banner">
+          <strong>Transparent pricing:</strong> Base packages include your driver and the first <strong>20 km</strong>. Any extra distance over 20 km is billed at <strong>R12/km</strong> on your itemised quote.
+        </div>
+
+        <button type="button" class="btn btn-whatsapp" style="width: 100%; margin-top: 14px; font-size: 1rem;" onclick="sendWhatsAppQuote()">
+          Send Details on WhatsApp for Quote →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Strip -->
+  <div class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <strong>Driver Always Included</strong>
+        <span>Relax while our driver handles the road</span>
+      </div>
+      <div class="trust-item">
+        <strong>20 km Included Free</strong>
+        <span>Clear R12/km rate beyond 20 km—no surprises</span>
+      </div>
+      <div class="trust-item">
+        <strong>R380 Booking Deposit</strong>
+        <span>Secure your date via EFT; pay balance on move day</span>
+      </div>
+      <div class="trust-item">
+        <strong>Boxes, Wrap &amp; Helpers</strong>
+        <span>Add lifting help or packing supplies to any move</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4-Tier Move Packages (Synced with CFO LOG Job Calculator) -->
+  <section id="packages">
+    <div class="container">
+      <div class="section-head">
+        <h2>Simple Move Packages — Driver &amp; 20 km Included</h2>
+        <p>Pick the package that matches your load size. Routes over 20 km are calculated at R12/km and confirmed on your itemised invoice.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div>
+            <span class="card-badge">Varsity &amp; Single Room</span>
+            <h3>Student Move</h3>
+            <div class="price-line">From R699 <span>/ trip</span></div>
+            <p style="font-size: 0.88rem; color: var(--muted);">Ideal for res moves, studio rooms, or single appliance collections.</p>
+            <ul class="specs">
+              <li>✔ Driver + first 20 km included</li>
+              <li>✔ Fits bed, desk, TV &amp; 3–5 boxes</li>
+              <li>✔ Extra distance: R12/km</li>
+            </ul>
+          </div>
+          <a href="#quote-builder" class="btn btn-outline" onclick="selectPackage('Student Move (From R699)')">Select Student Move</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-badge">Bachelor / Essentials</span>
+            <h3>Small Move</h3>
+            <div class="price-line">From R799 <span>/ trip</span></div>
+            <p style="font-size: 0.88rem; color: var(--muted);">Great for core furniture and kitchen appliances across town.</p>
+            <ul class="specs">
+              <li>✔ Driver + first 20 km included</li>
+              <li>✔ Fits fridge, couch, bed &amp; boxes</li>
+              <li>✔ Extra distance: R12/km</li>
+            </ul>
+          </div>
+          <a href="#quote-builder" class="btn btn-outline" onclick="selectPackage('Small Move (From R799)')">Select Small Move</a>
+        </div>
+
+        <div class="card" style="border: 2px solid var(--primary);">
+          <div>
+            <span class="card-badge">Most Popular • 1–2 Bed</span>
+            <h3>Medium Move</h3>
+            <div class="price-line">From R899 <span>/ trip</span></div>
+            <p style="font-size: 0.88rem; color: var(--muted);">Our go-to package for 1 to 2-bedroom flat relocations.</p>
+            <ul class="specs">
+              <li>✔ Driver + first 20 km included</li>
+              <li>✔ Fits fridge, washing machine, bed, couch &amp; 8+ boxes</li>
+              <li>✔ Extra distance: R12/km</li>
+            </ul>
+          </div>
+          <a href="#quote-builder" class="btn btn-whatsapp" onclick="selectPackage('Medium Move (From R899)')">Select Medium Move</a>
+        </div>
+
+        <div class="card">
+          <div>
+            <span class="card-badge">Full Household</span>
+            <h3>Large Move</h3>
+            <div class="price-line">From R999 <span>/ trip</span></div>
+            <p style="font-size: 0.88rem; color: var(--muted);">Maximum load capacity for full household, garage, or office moves.</p>
+            <ul class="specs">
+              <li>✔ Driver + first 20 km included</li>
+              <li>✔ Fits full house furniture &amp; 10+ boxes</li>
+              <li>✔ Extra distance: R12/km</li>
+            </ul>
+          </div>
+          <a href="#quote-builder" class="btn btn-outline" onclick="selectPackage('Large Move (From R999)')">Select Large Move</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="alt-bg">
+    <div class="container">
+      <div class="section-head">
+        <h2>How BakkieBox ZA Works</h2>
+        <p>Clear pricing, fast WhatsApp invoicing, and simple EFT booking confirmation.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Send Your Move Details</h3>
+          <p style="font-size: 0.92rem; color: var(--slate);">Choose your package, list what we’re moving, tick any add-ons (Helper, Packaging, or Protection Pack), and send via WhatsApp.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>Get Your Itemised Invoice</h3>
+          <p style="font-size: 0.92rem; color: var(--slate);">We calculate your exact trip distance (20 km included + R12/km thereafter) and send a clear invoice showing your R380 deposit and balance.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Pay R380 Deposit &amp; Move</h3>
+          <p style="font-size: 0.92rem; color: var(--slate);">Pay the R380 booking deposit via EFT to lock in your date. Our driver arrives on time and you settle the remaining balance on move day.</p>
+        </div>
+      </div>
+
+      <!-- Invoicing & Booking Info -->
+      <div class="req-box" id="booking-info">
+        <div>
+          <h3 style="margin-bottom: 10px;">Available Move Add-Ons</h3>
+          <ul>
+            <li><strong>Loading Helper:</strong> Add an extra pair of hands for heavy fridges, couches, and stairs.</li>
+            <li><strong>Packaging Pack:</strong> Quality moving boxes, packing tape, and markers so your items stay organised.</li>
+            <li><strong>Protection Pack:</strong> Moving blankets, bubble wrap, and cling wrap to prevent scratches and scuffs in transit.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="margin-bottom: 10px;">Deposit, Balance &amp; EFT Policy</h3>
+          <ul>
+            <li><strong>R380 Booking Deposit:</strong> Secures your moving date and time slot via EFT once you approve your quote.</li>
+            <li><strong>Balance Due:</strong> The remaining balance shown on your invoice is settled via EFT upon completion/delivery.</li>
+            <li><strong>No Vehicle Security Deposit:</strong> Because our driver operates the vehicle, you never pay a vehicle rental deposit.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>How is the distance price calculated?</summary>
+          <p>Every package (Student, Small, Medium, and Large Move) includes the first <strong>20 km</strong> of your trip. If your route from pick-up to drop-off is longer than 20 km, extra kilometres are billed at <strong>R12/km</strong> and shown clearly on your invoice before you pay.</p>
+        </details>
+        <details>
+          <summary>How much do I pay upfront to book?</summary>
+          <p>You only pay a <strong>R380 booking deposit</strong> via EFT to lock in your moving date and driver. The remaining balance is due once your move is completed.</p>
+        </details>
+        <details>
+          <summary>Does the driver help lift furniture, or should I add a Helper?</summary>
+          <p>Without the Helper add-on, our driver assists with arranging and securing items inside the truck while you or your team load. If you need heavy lifting from inside your flat or house, tick the <strong>Loading Helper</strong> option when requesting your quote.</p>
+        </details>
+        <details>
+          <summary>Can I get boxes, bubble wrap, and cling wrap from you?</summary>
+          <p>Yes! Tick the <strong>Packaging Pack</strong> (boxes &amp; tape) or <strong>Protection Pack</strong> (bubble wrap, cling wrap &amp; moving blankets) on the quote form and we’ll include them on your invoice.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>BakkieBox ZA</h4>
+          <p>Driver-included moving transport in Gauteng. Honest package rates, clear R12/km distance pricing, and stress-free moving days.</p>
+        </div>
+        <div>
+          <h4>Move Packages</h4>
+          <ul>
+            <li><a href="#packages">Student Move (From R699)</a></li>
+            <li><a href="#packages">Small Move (From R799)</a></li>
+            <li><a href="#packages">Medium Move (From R899)</a></li>
+            <li><a href="#packages">Large Move (From R999)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Bookings &amp; Payment</h4>
+          <ul>
+            <li><a href="#quote-builder">Request WhatsApp Quote</a></li>
+            <li>Booking Deposit: R380 via EFT</li>
+            <li>Operating Hours: Mon – Sun (07:00 – 18:00)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 BakkieBox ZA. All rights reserved.</span>
+        <span>All quotes and invoices issued in South African Rand (ZAR).</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Default moving date to tomorrow
+    const dateInput = document.getElementById('moveDate');
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    dateInput.value = tomorrow.toISOString().split('T')[0];
+
+    // IMPORTANT: Replace the number below with your actual WhatsApp number in international format (e.g. 27821234567)
+    const WHATSAPP_NUMBER = "27725550194";
+
+    function selectPackage(pkgValue) {
+      document.getElementById('packageType').value = pkgValue;
+    }
+
+    function sendWhatsAppQuote() {
+      const name = document.getElementById('custName').value.trim() || "Not provided";
+      const date = document.getElementById('moveDate').value || "Flexible";
+      const pickup = document.getElementById('pickupArea').value.trim() || "Not specified";
+      const dropoff = document.getElementById('dropoffArea').value.trim() || "Not specified";
+      const pkg = document.getElementById('packageType').value;
+      const items = document.getElementById('itemsMoving').value.trim() || "Not listed yet";
+
+      const selectedExtras = Array.from(document.querySelectorAll('.extra-opt:checked'))
+        .map(cb => cb.value);
+      const extrasText = selectedExtras.length > 0 ? selectedExtras.join(", ") : "None";
+
+      const msg =
+`Hi BakkieBox ZA! I'd like a quote for a move:
+• Customer: ${name}
+• Date: ${date}
+• From -> To: ${pickup} -> ${dropoff}
+• Package: ${pkg}
+• What are we moving?: ${items}
+• Add-Ons: ${extrasText}`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
